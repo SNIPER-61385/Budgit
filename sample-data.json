@@ -1,0 +1,171 @@
+{
+  "user": {
+    "name": "Sample User",
+    "yearlyIncome": 72000,
+    "monthlyIncome": 6000,
+    "weeklyIncome": 1384.62
+  },
+  "budgets": [
+    {
+      "id": "_1a2b3c4d5",
+      "type": "yearly",
+      "name": "2026 Budget",
+      "amount": 72000,
+      "date": "2026-01-01",
+      "parentId": null,
+      "categoryId": null
+    },
+    {
+      "id": "_2b3c4d5e6",
+      "type": "monthly",
+      "name": "January 2026",
+      "amount": 6000,
+      "date": "2026-01-01",
+      "parentId": "_1a2b3c4d5",
+      "categoryId": null
+    },
+    {
+      "id": "_3c4d5e6f7",
+      "type": "weekly",
+      "name": "Week 1",
+      "amount": 1400,
+      "date": "2026-01-01",
+      "parentId": "_2b3c4d5e6",
+      "categoryId": null
+    },
+    {
+      "id": "_4d5e6f7g8",
+      "type": "weekly",
+      "name": "Week 2",
+      "amount": 1400,
+      "date": "2026-01-08",
+      "parentId": "_2b3c4d5e6",
+      "categoryId": null
+    }
+  ],
+  "transactions": [
+    {
+      "id": "_5e6f7g8h9",
+      "type": "income",
+      "categoryId": 7,
+      "amount": 6000,
+      "description": "Monthly Salary",
+      "date": "2026-01-01",
+      "budgetId": "_2b3c4d5e6"
+    },
+    {
+      "id": "_6f7g8h9i0",
+      "type": "expense",
+      "categoryId": 5,
+      "amount": 1200,
+      "description": "Apartment Rent",
+      "date": "2026-01-02",
+      "budgetId": "_3c4d5e6f7"
+    },
+    {
+      "id": "_7g8h9i0j1",
+      "type": "expense",
+      "categoryId": 1,
+      "amount": 150,
+      "description": "Grocery Shopping",
+      "date": "2026-01-03",
+      "budgetId": "_3c4d5e6f7"
+    },
+    {
+      "id": "_8h9i0j1k2",
+      "type": "expense",
+      "categoryId": 2,
+      "amount": 50,
+      "description": "Gas for car",
+      "date": "2026-01-04",
+      "budgetId": "_3c4d5e6f7"
+    },
+    {
+      "id": "_9i0j1k2l3",
+      "type": "expense",
+      "categoryId": 3,
+      "amount": 120,
+      "description": "Electric and Water Bill",
+      "date": "2026-01-05",
+      "budgetId": "_3c4d5e6f7"
+    },
+    {
+      "id": "_0j1k2l3m4",
+      "type": "expense",
+      "categoryId": 4,
+      "amount": 40,
+      "description": "Movie Night",
+      "date": "2026-01-06",
+      "budgetId": "_3c4d5e6f7"
+    },
+    {
+      "id": "_1k2l3m4n5",
+      "type": "income",
+      "categoryId": 8,
+      "amount": 200,
+      "description": "Freelance Work",
+      "date": "2026-01-07",
+      "budgetId": "_3c4d5e6f7"
+    },
+    {
+      "id": "_2l3m4n5o6",
+      "type": "expense",
+      "categoryId": 1,
+      "amount": 85,
+      "description": "Grocery Shopping",
+      "date": "2026-01-10",
+      "budgetId": "_4d5e6f7g8"
+    },
+    {
+      "id": "_3m4n5o6p7",
+      "type": "expense",
+      "categoryId": 6,
+      "amount": 75,
+      "description": "Doctor Visit Copay",
+      "date": "2026-01-11",
+      "budgetId": "_4d5e6f7g8"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Groceries",
+      "color": "#FF6B6B"
+    },
+    {
+      "id": 2,
+      "name": "Transportation",
+      "color": "#4ECDC4"
+    },
+    {
+      "id": 3,
+      "name": "Utilities",
+      "color": "#FFE66D"
+    },
+    {
+      "id": 4,
+      "name": "Entertainment",
+      "color": "#95E1D3"
+    },
+    {
+      "id": 5,
+      "name": "Rent/Mortgage",
+      "color": "#C7CEEA"
+    },
+    {
+      "id": 6,
+      "name": "Healthcare",
+      "color": "#FF8B94"
+    },
+    {
+      "id": 7,
+      "name": "Savings",
+      "color": "#74B9FF"
+    },
+    {
+      "id": 8,
+      "name": "Other",
+      "color": "#A29BFE"
+    }
+  ]
+}

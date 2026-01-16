@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budg-it - Budget App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Onboarding Screen -->
+        <div id="onboarding" class="screen">
+            <div class="onboarding-container">
+                <div class="onboarding-header">
+                    <h1>💰 Budg-it</h1>
+                    <p>Your Personal Budget Manager</p>
+                </div>
+
+                <div id="onboarding-step-1" class="onboarding-step">
+                    <h2>Let's get started!</h2>
+                    <p>What's your name?</p>
+                    <input type="text" id="userName" placeholder="Enter your name" maxlength="50">
+                    <button onclick="nextOnboardingStep()">Next</button>
+                </div>
+
+                <div id="onboarding-step-2" class="onboarding-step hidden">
+                    <h2>Annual Income</h2>
+                    <p>What's your planned yearly income?</p>
+                    <div class="input-group">
+                        <span class="currency">$</span>
+                        <input type="number" id="yearlyIncome" placeholder="0" min="0">
+                    </div>
+                    <button onclick="nextOnboardingStep()">Next</button>
+                    <button onclick="prevOnboardingStep()" class="btn-secondary">Back</button>
+                </div>
+
+                <div id="onboarding-step-3" class="onboarding-step hidden">
+                    <h2>Monthly Income</h2>
+                    <p>What's your planned monthly income?</p>
+                    <div class="input-group">
+                        <span class="currency">$</span>
+                        <input type="number" id="monthlyIncome" placeholder="0" min="0">
+                    </div>
+                    <button onclick="nextOnboardingStep()">Next</button>
+                    <button onclick="prevOnboardingStep()" class="btn-secondary">Back</button>
+                </div>
+
+                <div id="onboarding-step-4" class="onboarding-step hidden">
+                    <h2>Weekly Income</h2>
+                    <p>What's your planned weekly income?</p>
+                    <div class="input-group">
+                        <span class="currency">$</span>
+                        <input type="number" id="weeklyIncome" placeholder="0" min="0">
+                    </div>
+                    <button onclick="completeOnboarding()">Start Budgeting!</button>
+                    <button onclick="prevOnboardingStep()" class="btn-secondary">Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="screen hidden">
+            <!-- Navigation -->
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <h1>💰 Budg-it</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#dashboard" onclick="navigateTo('dashboard')" class="nav-link active">Dashboard</a></li>
+                    <li><a href="#budgets" onclick="navigateTo('budgets')" class="nav-link">Budgets</a></li>
+                    <li><a href="#transactions" onclick="navigateTo('transactions')" class="nav-link">Transactions</a></li>
+                    <li><a href="#categories" onclick="navigateTo('categories')" class="nav-link">Categories</a></li>
+                    <li><a href="#settings" onclick="navigateTo('settings')" class="nav-link">Settings</a></li>
+                </ul>
+                <button class="hamburger" onclick="toggleMenu()">☰</button>
+            </nav>
+
+            <div class="container">
+                <!-- Dashboard Screen -->
+                <div id="dashboard" class="page active">
+                    <h2>Dashboard</h2>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Account Overview -->
+                        <div class="card card-full">
+                            <h3>Account Overview</h3>
+                            <div class="overview-grid">
+                                <div class="overview-item">
+                                    <label>Total Balance</label>
+                                    <div class="amount" id="totalBalance">$0.00</div>
+                                </div>
+                                <div class="overview-item">
+                                    <label>This Month Budgeted</label>
+                                    <div class="amount" id="monthBudgeted">$0.00</div>
+                                </div>
+                                <div class="overview-item">
+                                    <label>This Month Spent</label>
+                                    <div class="amount warning" id="monthSpent">$0.00</div>
+                                </div>
+                                <div class="overview-item">
+                                    <label>This Month Remaining</label>
+                                    <div class="amount success" id="monthRemaining">$0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Budget Overview -->
+                        <div class="card">
+                            <h3>Monthly Budget Overview</h3>
+                            <div id="monthlyBudgetOverview" class="budget-overview">
+                                <p class="empty-state">No monthly budget yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="card">
+                            <h3>Recent Transactions</h3>
+                            <div id="recentTransactions" class="transaction-list">
+                                <p class="empty-state">No transactions yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budgets Screen -->
+                <div id="budgets" class="page">
+                    <h2>Manage Budgets</h2>
+                    
+                    <div class="button-group">
+                        <button onclick="showNewBudgetModal('yearly')" class="btn-primary">+ New Yearly Budget</button>
+                    </div>
+
+                    <div class="budget-hierarchy">
+                        <!-- Yearly Budgets -->
+                        <div id="yearlyBudgetsContainer" class="budget-section">
+                            <h3>Yearly Budgets</h3>
+                            <div id="yearlyBudgetsList" class="budget-list">
+                                <p class="empty-state">No yearly budgets created</p>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Budgets -->
+                        <div id="monthlyBudgetsContainer" class="budget-section hidden">
+                            <h3>Monthly Budgets</h3>
+                            <button onclick="showNewBudgetModal('monthly')" class="btn-secondary">+ New Monthly Budget</button>
+                            <div id="monthlyBudgetsList" class="budget-list">
+                                <p class="empty-state">No monthly budgets created</p>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Budgets -->
+                        <div id="weeklyBudgetsContainer" class="budget-section hidden">
+                            <h3>Weekly Budgets</h3>
+                            <button onclick="showNewBudgetModal('weekly')" class="btn-secondary">+ New Weekly Budget</button>
+                            <div id="weeklyBudgetsList" class="budget-list">
+                                <p class="empty-state">No weekly budgets created</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Screen -->
+                <div id="transactions" class="page">
+                    <h2>Transactions</h2>
+                    
+                    <div class="button-group">
+                        <button onclick="showNewTransactionModal()" class="btn-primary">+ Add Transaction</button>
+                    </div>
+
+                    <div class="filters">
+                        <select id="transactionFilter" onchange="filterTransactions()">
+                            <option value="">All Transactions</option>
+                            <option value="income">Income Only</option>
+                            <option value="expense">Expenses Only</option>
+                        </select>
+                        <input type="date" id="transactionDate" onchange="filterTransactions()">
+                    </div>
+
+                    <div id="transactionsList" class="transaction-list full">
+                        <p class="empty-state">No transactions yet</p>
+                    </div>
+                </div>
+
+                <!-- Categories Screen -->
+                <div id="categories" class="page">
+                    <h2>Categories</h2>
+                    
+                    <div class="button-group">
+                        <button onclick="showNewCategoryModal()" class="btn-primary">+ Add Category</button>
+                    </div>
+
+                    <div class="categories-grid">
+                        <div id="categoriesList" class="category-list">
+                            <p class="empty-state">No categories yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Screen -->
+                <div id="settings" class="page">
+                    <h2>Settings</h2>
+                    
+                    <div class="settings-section">
+                        <h3>User Profile</h3>
+                        <div class="setting-item">
+                            <label>Name:</label>
+                            <p id="settingsName"></p>
+                            <button onclick="editUserName()" class="btn-secondary">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Planned Income</h3>
+                        <div class="setting-item">
+                            <label>Yearly: $<span id="settingsYearlyIncome">0.00</span></label>
+                            <button onclick="editIncomeModal('yearly')" class="btn-secondary">Edit</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Monthly: $<span id="settingsMonthlyIncome">0.00</span></label>
+                            <button onclick="editIncomeModal('monthly')" class="btn-secondary">Edit</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Weekly: $<span id="settingsWeeklyIncome">0.00</span></label>
+                            <button onclick="editIncomeModal('weekly')" class="btn-secondary">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Data Management</h3>
+                        <button onclick="exportData()" class="btn-secondary">Export Data</button>
+                        <button onclick="importData()" class="btn-secondary">Import Data</button>
+                        <button onclick="resetApp()" class="btn-danger">Reset App</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- New Budget Modal -->
+    <div id="budgetModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeBudgetModal()">&times;</span>
+            <h2>Create New Budget</h2>
+            
+            <div id="budgetFormContent">
+                <!-- Dynamic content based on budget type -->
+            </div>
+        </div>
+    </div>
+
+    <!-- New Transaction Modal -->
+    <div id="transactionModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeTransactionModal()">&times;</span>
+            <h2>Add Transaction</h2>
+            
+            <div class="form-group">
+                <label>Type:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="transactionType" value="expense" checked> Expense</label>
+                    <label><input type="radio" name="transactionType" value="income"> Income</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Category:</label>
+                <select id="transactionCategory">
+                    <option value="">Select Category</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Amount:</label>
+                <div class="input-group">
+                    <span class="currency">$</span>
+                    <input type="number" id="transactionAmount" placeholder="0" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Description:</label>
+                <input type="text" id="transactionDescription" placeholder="Enter description">
+            </div>
+
+            <div class="form-group">
+                <label>Date:</label>
+                <input type="date" id="transactionDate" value="">
+            </div>
+
+            <div class="form-group">
+                <label>Budget:</label>
+                <select id="transactionBudget">
+                    <option value="">Select Budget (Optional)</option>
+                </select>
+            </div>
+
+            <button onclick="saveTransaction()" class="btn-primary">Save Transaction</button>
+            <button onclick="closeTransactionModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <!-- New Category Modal -->
+    <div id="categoryModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeCategoryModal()">&times;</span>
+            <h2>Add Category</h2>
+            
+            <div class="form-group">
+                <label>Category Name:</label>
+                <input type="text" id="categoryName" placeholder="e.g., Groceries, Rent, Utilities">
+            </div>
+
+            <div class="form-group">
+                <label>Color:</label>
+                <div class="color-picker">
+                    <input type="color" id="categoryColor" value="#FF6B6B">
+                </div>
+            </div>
+
+            <button onclick="saveCategory()" class="btn-primary">Save Category</button>
+            <button onclick="closeCategoryModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Edit Income Modal -->
+    <div id="editIncomeModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditIncomeModal()">&times;</span>
+            <h2>Edit Planned Income</h2>
+            
+            <div class="form-group">
+                <label id="editIncomeLabel"></label>
+                <div class="input-group">
+                    <span class="currency">$</span>
+                    <input type="number" id="editIncomeAmount" placeholder="0" min="0">
+                </div>
+            </div>
+
+            <button onclick="saveEditIncome()" class="btn-primary">Save</button>
+            <button onclick="closeEditIncomeModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Edit User Name Modal -->
+    <div id="editNameModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditNameModal()">&times;</span>
+            <h2>Edit Name</h2>
+            
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" id="editNameInput" placeholder="Enter your name" maxlength="50">
+            </div>
+
+            <button onclick="saveEditName()" class="btn-primary">Save</button>
+            <button onclick="closeEditNameModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
